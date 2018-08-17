@@ -379,6 +379,7 @@ int equalizer_set_parameter(effect_context_t *context, effect_param_t *p,
 
     switch (param) {
     case EQ_PARAM_CUR_PRESET:
+	ALOGV("EQ_PARAM_CUR_PRESET");
         if (vsize < sizeof(int16_t)) {
            p->status = -EINVAL;
            break;
@@ -392,6 +393,7 @@ int equalizer_set_parameter(effect_context_t *context, effect_param_t *p,
         equalizer_set_preset(eq_ctxt, preset);
         break;
     case EQ_PARAM_BAND_LEVEL:
+	ALOGV("EQ_PARAM_BAND_LEVEL");
         if (vsize < sizeof(int16_t)) {
             p->status = -EINVAL;
             break;
@@ -409,6 +411,7 @@ int equalizer_set_parameter(effect_context_t *context, effect_param_t *p,
         equalizer_set_band_level(eq_ctxt, band, level);
         break;
     case EQ_PARAM_PROPERTIES: {
+	ALOGV("EQ_PARAM_PROPERTIES");
         if (vsize < sizeof(int16_t)) {
             p->status = -EINVAL;
             break;
